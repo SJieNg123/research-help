@@ -18,13 +18,13 @@ Supported operations:
 
 ### Operation Selection
 
-1. If the user specifies an operation, execute the corresponding mode.
-2. If no operation is specified, inspect the request and current project state.
-3. If the selected operation requires an existing contract and none is found, report the missing contract and recommend `define`.
-4. If the user proposes an extension, use `review`.
-5. If the user requests a smaller scope, use `reduce`.
-6. If the user asks whether the research is complete, use `complete`.
-7. If the operation is ambiguous or invalid, show the supported operations and ask the user.
+1. If the user specifies a valid operation, select that operation.
+2. If the user specifies an invalid operation, show the supported operations and ask the user.
+3. If no operation is specified, infer it from the request and current project state.
+4. If the operation is ambiguous, ask the user.
+5. Check the prerequisites of the selected operation before executing it.
+6. If the selected operation requires an approved contract and none exists, report the issue and recommend `define`.
+7. Do not silently switch to another operation, create a contract, or approve a contract.
 8. Execute only one operation per invocation unless the user explicitly requests multiple.
 
 State the selected operation before proceeding.

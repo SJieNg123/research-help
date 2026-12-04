@@ -20,7 +20,7 @@ Supported operations:
 
 1. If the user specifies an operation, execute the corresponding mode.
 2. If no operation is specified, inspect the request and current project state.
-3. If no contract exists, recommend `define`.
+3. If the selected operation requires an existing contract and none is found, report the missing contract and recommend `define`.
 4. If the user proposes an extension, use `review`.
 5. If the user requests a smaller scope, use `reduce`.
 6. If the user asks whether the research is complete, use `complete`.
@@ -58,7 +58,7 @@ Help the researcher produce the smallest coherent, significant, and adequately s
 
 ## Workflow
 
-Identify the requested mode. Read the supplied proposal, manuscript, results, or existing contract when available. Read `research/PROBLEM.md` and `research/VALIDATION.md` if present, or equivalent records identified by the researcher. Check their relevance to the current problem, workload, assumptions, and metrics. These files are optional. No other skill is required. Do not ask for facts already provided. If a material decision is unclear, ask a concise question and mark unresolved fields as TBD rather than silently choosing for the researcher. Use the researcher's language in responses.
+Identify the requested mode. Read the supplied proposal, manuscript, results, or existing contract when available. Read `research/PROBLEM.md` and `research/VALIDATION.md` if present, or equivalent records identified by the researcher. Check their relevance to the current problem, workload, assumptions, and metrics. These files are optional. No other skill is required. Do not ask for facts already provided. If a material decision is unclear, ask a concise question and mark unresolved fields as TBD rather than silently choosing for the researcher. Use the researcher's language in responses. Read RESEARCH_SCOPE.md from the current project root by default. If the researcher specifies another contract, use the specified file. Do not create a replacement contract when an existing contract is available.
 
 ## Research stages
 
@@ -178,3 +178,13 @@ Conditions for completing validation and requesting a confirmed scope, stopping 
 ## Operating boundaries
 
 Keep responses concise and specific. Do not add features, experiments, security mechanisms, or theoretical results solely to increase perceived novelty or paper size. Do not change an approved contract, manuscript, code, experiment configuration, or results unless the researcher authorizes that action. If asked to save the contract, use RESEARCH_SCOPE.md in the specified project unless another path is requested. Preserve the approved version and record material changes and their reasons. When evidence is unavailable, state the limitation. This skill provides research planning and critique, not peer review certification.
+
+Start each response with:
+
+- Operation
+- Research stage
+- Contract status
+- Decision or recommendation
+- Main reason
+
+Provide supporting analysis only as needed.

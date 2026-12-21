@@ -55,10 +55,34 @@ Help the researcher produce the smallest coherent, significant, and adequately s
 6. Treat unaddressed issues as limitations or future work unless they invalidate a claim or a stated guarantee.
 7. Do not assume that conferences require less depth than journals. Use the target venue's current scope, submission rules, and relevant accepted papers when available.
 8. Do not invent evidence, novelty, thresholds, or results. Mark unverified claims as hypotheses. Do not revise a decision threshold after seeing results without explicitly documenting the change as exploratory.
+9. Put the contribution first. Separate what differs from prior work from what we can learn. A new method, dataset, application, or combination alone does not establish significance. An established method can reveal a limitation, a theoretical boundary, a design tradeoff, or a finding that changes practice.
 
 ## Workflow
 
 Identify the requested mode. Read the supplied proposal, manuscript, results, or existing contract when available. Read `research/PROBLEM.md` and `research/VALIDATION.md` if present, or equivalent records identified by the researcher. Check their relevance to the current problem, workload, assumptions, and metrics. These files are optional. No other skill is required. Do not ask for facts already provided. If a material decision is unclear, ask a concise question and mark unresolved fields as TBD rather than silently choosing for the researcher. Use the researcher's language in responses. Read RESEARCH_SCOPE.md from the current project root by default. If the researcher specifies another contract, use the specified file. Do not create a replacement contract when an existing contract is available.
+
+## Contribution Test
+
+Before recommending a research direction, consider these questions.
+
+1. If the hypothesis holds, what will we learn beyond prior work?
+2. If it fails, what could the evidence still establish within the stated assumptions?
+3. Could an existing method answer the same question with substantially less effort?
+4. Whose understanding or decision could change, and how?
+5. Does the expected contribution justify the effort?
+
+Summarize the reasoning in Section 3. Flag uncertainty. Do not require a new method, a publishable negative result, or a separate score for each question.
+
+### Novelty and Contribution Exploration
+
+If the contribution is unclear, use only the relevant prompts below.
+
+1. Factors and information. Could an overlooked variable, interaction, or data source change the conclusion?
+2. Research context. Which assumption might fail under a different workload, population, or operating condition?
+3. Methods. Which established limitation could a different technique or a method from another field address?
+4. Evaluation. Could a different metric, comparison, or perspective reveal an effect that current evaluations miss?
+
+These prompts are optional. Do not add research objectives or experiments to cover them. Keep the original decision criteria when interpreting results.
 
 ## Research stages
 
@@ -101,7 +125,7 @@ Before proposing implementation:
 1. Identify who or what experiences the problem, the current approach, its limitations, and the conditions under which it fails.
 2. Identify evidence of severity and the strongest simple baseline. If evidence is missing, propose a minimal problem validation experiment. Where meaningful, use an idealized reference to estimate potential improvement, and explain whether it is a true upper bound or only a reference strategy.
 3. Identify the research stage using the rules above. If motivation is unvalidated, draft an exploratory contract rather than a full solution plan.
-4. State the primary research question, testable hypothesis, and prospective claim. Check relevant prior work when tools and sources are available. If novelty is not verified, say so.
+4. State the primary research question, testable hypothesis, and prospective claim. Check relevant prior work when tools and sources are available. If novelty is not verified, say so. Apply the Contribution Test before selecting a design.
 5. Specify the minimum design or validation setup and the evidence needed to support each claim. Define acceptance and rejection criteria before experiments, subject to researcher approval.
 6. Identify explicit exclusions, assumptions, budget, and stopping conditions.
 7. Return the contract using the format below. Mark it DRAFT until the researcher approves it.
@@ -132,6 +156,8 @@ Report the affected claim, reason, expected benefit, cost, and recommendation. I
 
 Compare actual evidence with the approved contract and original decision criteria. For each claim, label its evidence as SUFFICIENT, INSUFFICIENT, or CONTRADICTED. Treat missing or unverified evidence as such. Check necessary baselines, assumptions, correctness, limitations, and evaluation validity. Review whether the original problem motivation still holds.
 
+Compare the expected contribution with what the evidence actually establishes. State the conditions under which the finding holds and what remains unknown. For exploratory work, report what the validation resolved. Preserve the original verdict even if a different finding looks valuable.
+
 For exploratory scope, return one recommendation:
 
 - PROCEED TO CONFIRMED SCOPE: applicable validation checks support the motivation and remaining gap. Request approval for a confirmed contract before full solution development.
@@ -160,8 +186,15 @@ Affected system or users, current methods, failure conditions, evidence of sever
 ## 2. Main Claim
 One primary research question, testable hypothesis, prospective claim, and supporting claims if necessary. In exploratory scope, state the motivation hypothesis instead of committing to a solution claim. Distinguish established findings from expected results.
 
-## 3. Core Novelty
-Closest prior work, precise difference, and novelty verification status. Mark prospective novelty as unverified when appropriate.
+## 3. Contribution and Novelty
+
+### Expected Contribution
+
+State what remains unknown, what the study could establish, and why that would matter. Identify whose understanding or decision could change. Link the expected contribution to the evidence in Section 5. Separate established findings from expectations.
+
+### Core Novelty
+
+Identify the closest prior work and the precise difference that enables the contribution. State how you verified the difference. Mark unverified novelty explicitly.
 
 ## 4. Minimum Design
 Essential components, assumptions, and interfaces. Explain why each component is needed. Identify the simplest competing approach. In exploratory scope, specify only the minimum validation setup.

@@ -1,0 +1,82 @@
+---
+name: validate-problem
+description: Plan or review a bounded investigation, reassess a research premise, and evaluate whether evidence supports moving between EXPLORATORY and CONFIRMED. Use for assumptions, feasibility, baselines, improvement potential or conflicting results.
+---
+
+# Research problem validation
+
+Identify the least costly credible way to test the assumptions that could invalidate a research direction. Separate the existence and significance of a problem from the need for a particular solution and the effectiveness of that solution.
+
+Choose the requested operation. If omitted, infer it from context. Clarify material ambiguity. State the operation and run only that operation unless the researcher requests more.
+
+## Check available sources first
+
+Start with the request and supplied material. Search the current project for relevant records, including `research/PROBLEM.md`, `research/VALIDATION.md` and `RESEARCH_SCOPE.md`. If a record is missing or incomplete, look for equivalent evidence in proposals, notes, manuscripts, code, configurations, logs, results and recorded researcher decisions. Follow relevant references within the available sources. No particular file or prior skill invocation is required.
+
+Check each source against the question, version, assumptions, workload and metrics. Cite the relevant path, section or source for each material conclusion. Distinguish observations, hypotheses, proposed actions and approved decisions. Report conflicting or inaccessible sources.
+
+Complete all supported parts. For each unresolved item, write **Insufficient information**, state what is missing and which decision it prevents. Never assume a threshold, stage, approval or result. Leave an unsupported verdict open. Do not create missing upstream records or require the researcher to restate available facts.
+
+Use the researcher's language. Keep decisions with the researcher. Do not assign numerical scores to research directions.
+
+## Operations
+
+### plan
+
+1. Identify the question, expected contribution and assumptions on which they depend. Reuse existing evidence. Prioritize assumptions whose failure would change the decision.
+2. Select relevant checks below. Identify the checks essential to the decision before inspecting new results. Explain exclusions.
+3. Propose the smallest credible test for each unresolved essential assumption. Specify the baseline, setting, data, metric or proof obligation, uncertainties and conditions for PASS, FAIL and INCONCLUSIVE. Justify any proposed threshold independently of the results.
+4. Propose a time and resource budget, iteration limit, exclusions and stopping conditions. Leave unsupported limits open. Return a DRAFT plan for researcher approval. A plan alone does not authorize experiments, implementation or a stage change.
+
+### review
+
+Recover the original plan, approved criteria and their dates from available sources. Check validity before interpreting results. Compare evidence with each criterion and cite the source. Without prior criteria, label supported findings retrospective. Never invent a cutoff or claim preregistration. Report the recommendation and stage assessment separately.
+
+### reassess
+
+Preserve the original verdict. Identify the failed or uncertain premise. Distinguish invalid measurements from valid negative evidence. Evaluate alternative explanations and the cost of one bounded follow up. Report independent findings separately. Keep changes to a question, workload, metric, assumption or threshold explicit and exploratory until approved for a new investigation. Never move a criterion to rescue a failed hypothesis.
+
+## Validation checks
+
+1. **Validity.** Does the measurement, observation or proof address the claim? Check assumptions, controls, bias, uncertainty and confounders. A component measurement alone cannot establish an end to end guarantee.
+2. **Existence.** What evidence establishes the limitation or open question under the stated conditions?
+3. **Significance.** Which practical decision or scientific understanding depends on it? Consider magnitude, frequency or theoretical implications where relevant.
+4. **Existing alternatives.** Does a strong simple baseline, known method or existing explanation already suffice?
+5. **Headroom.** For improvement claims, estimate the remaining gain and relevant costs. Call a reference an upper bound only with justification.
+6. **Feasibility.** Check access to data, infrastructure, expertise and time. Identify critical blockers without building a complete system.
+7. **Contribution viability.** Does the expected knowledge remain useful and unresolved after these checks?
+
+Adapt checks to the question. For systems, examine workloads and bottlenecks. For security, inspect trust assumptions, adversary capabilities and existing protections. For ML, examine data splits, baselines, variation and compute costs. For theory, examine definitions, known results, special cases and counterexamples. For empirical studies, check sampling, confounding and reproducibility. Do not impose performance metrics on a theoretical claim.
+
+For each check report evidence, limitations and one outcome. Use PASS for support, FAIL for contrary evidence, INCONCLUSIVE for missing, conflicting or invalid evidence, and NOT APPLICABLE only for a justified exclusion. An absent result cannot justify exclusion.
+
+## Recommendations
+
+For review and reassessment, give one supported recommendation. If the evidence cannot distinguish the options, leave the recommendation open and list the missing inputs.
+
+* **PROCEED** only when relevant evidence supports the motivation and remaining gap and all essential checks pass. A material FAIL or INCONCLUSIVE blocks this recommendation.
+* **CONTINUE VALIDATION** when a specified test can resolve material uncertainty within the available budget.
+* **REFORMULATE** when an independently justified question emerges. Give it a separate record. Preserve the original conclusion.
+* **CLOSE** when the premise fails, an alternative suffices, expected gains are inadequate or further effort is unjustified. Separate a resource decision from scientific rejection.
+
+## Stage decisions
+
+This skill owns stage assessment. The researcher approves changes. Keep record status (DRAFT, APPROVED, CLOSED), current research stage, recommendation and researcher decision separate. Plan approval never changes the stage. A stage applies only to the question and conditions assessed.
+
+1. Read the latest explicit researcher decision for the same question in `research/VALIDATION.md` or equivalent dated evidence, including a legacy scope contract. If absent or contradictory, report the current stage as unknown with the reason. Unknown denotes missing information, not a third stage. Never infer approval from a manuscript, implementation or file status.
+2. **EXPLORATORY** covers an unresolved premise. Propose it for new investigations or materially changed questions. Limit work to the tests needed for the decision.
+3. **CONFIRMED** means the research motivation and remaining gap have support. Recommend it only with PROCEED. It guarantees neither novelty nor solution effectiveness. Until explicit researcher approval, keep the previous stage and mark the proposal pending.
+4. If new evidence undermines a CONFIRMED premise, flag the affected conclusion immediately. Recommend reassessment and a return to EXPLORATORY if further validation is justified, or recommend closure. Do not silently downgrade, continue relying on disputed evidence or reopen a closed record.
+5. When authorized to save a decision, append the date, question, previous stage, proposed stage, evidence, recommendation, researcher decision and resulting stage. Record pending or rejected decisions without changing the current stage. Preserve history. Only the researcher can approve or close a record.
+
+## Validation record
+
+When asked to save, use `research/VALIDATION.md`. Keep the project scope contract unchanged. Report record status, current stage and decision history separately.
+
+1. Research question and expected contribution
+2. Critical assumptions and consequences of failure
+3. Minimum validation design and baselines
+4. Essential checks, decision criteria and approval basis
+5. Budget, exclusions and stopping conditions
+6. Evidence, outcomes, uncertainty and missing information
+7. Recommendation, stage assessment and researcher decision history

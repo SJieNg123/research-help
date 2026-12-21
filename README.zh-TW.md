@@ -1,0 +1,73 @@
+# Research Help
+
+[English](README.md) | 繁體中文
+
+協助研究者找出值得研究的問題、驗證前提、界定論文範圍及繪製圖表。
+
+## 整體架構
+
+```mermaid
+flowchart TD
+    A[Research interest] --> B[find-problem]
+    B --> C[PROBLEM.md]
+    C --> D[validate-problem]
+    D --> E[VALIDATION.md]
+    E --> F{Recommendation}
+    F -->|Continue validation| D
+    F -->|Reformulate| B
+    F -->|Close| H[Archive]
+    F -->|Proceed| G{Researcher approves?}
+    G -->|Pending| W[Keep current stage]
+    G -->|Yes| I[check-scope define]
+    I --> J[RESEARCH_SCOPE.md]
+    J -->|Scope approved| K[Research execution]
+    K --> L[check-scope complete]
+    L -->|Continue| K
+    L -->|Reassess| D
+    L -->|Close| H
+    L -->|Stop and write| M[Write paper]
+```
+
+可以從任一步驟開始。研究紀錄都是選用的。缺少文件時，agent 會先搜尋現有的草稿、程式、實驗結果與決策紀錄，只完成有依據的部分，並列出缺少或互相矛盾的資料。
+
+只有 `validate-problem` 評估是否在 `EXPLORATORY` 與 `CONFIRMED` 之間轉換。研究者核准後才變更階段。核准驗證計畫不代表研究前提已成立。研究方向與結案由研究者決定。
+
+## 使用方式
+
+在 agent 載入對應的 skill 資料夾。若支援斜線指令，可直接參考下表。也可以請 agent 先讀取連結中的 `SKILL.md`，再指定操作與研究背景。
+
+| Skill | 用途與操作 | 範例 |
+| --- | --- | --- |
+| [find-problem](skills/find-problem/SKILL.md) | 探索研究問題 · `explore`, `formulate`, `critique`, `compare` | `/find-problem explore 固定的聚合排程在什麼情況下會失效？` |
+| [validate-problem](skills/validate-problem/SKILL.md) | 驗證研究前提 · `plan`, `review`, `reassess` | `/validate-problem plan 以固定排程為基準，設計兩週內能完成的驗證。` |
+| [check-scope](skills/check-scope/SKILL.md) | 界定研究範圍 · `define`, `review`, `reduce`, `complete` | `/check-scope reduce 閱讀草稿，找出可以省略的實驗。` |
+| [make-fig](skills/make-fig/SKILL.md) | 使用 SciencePlots 繪圖，預設為 IEEE 樣式與向量 PDF | `/make-fig 讀取 results.csv，以 clients 為橫軸、latency_ms 為縱軸，輸出 figures/latency.pdf` |
+
+## Repo 結構
+
+```text
+research-help/
+    LICENSE
+    README.md
+    README.zh-TW.md
+    skills/
+        find-problem/SKILL.md
+        validate-problem/SKILL.md
+        check-scope/SKILL.md
+        make-fig/SKILL.md
+```
+
+## 研究專案的檔案結構
+
+需要保存時，請 agent 將研究紀錄寫入目前專案。圖表路徑和檔名可自行指定。
+
+```text
+research-project/
+    research/
+        PROBLEM.md
+        VALIDATION.md
+    RESEARCH_SCOPE.md
+    figures/
+        latency.py
+        latency.pdf
+```

@@ -13,6 +13,10 @@ Start with the question a reader must resolve to accept the contribution. A subj
 
 For a new outline or substantial rewrite, summarize the assessment in a few lines. Record the intended reader, sources, observed pattern, selected emphasis and any departure. For a local polish, keep the assessment brief. Return the clean passage with its separate source note. Record any reused field assessment and its underlying examples. If unavailable full texts block a material comparison, ask the researcher for the papers and explain which structural choices depend on them.
 
+## Separate style from scientific evidence
+
+A paper may illustrate a useful narrative without providing a valid performance comparison. Mark which role each example serves. To use the same paper as scientific evidence, inspect the specific result and conditions separately. A change of audience may change emphasis. Preserve the scope of the result.
+
 ## Questions to investigate
 
 The following questions help compare papers. They do not prescribe section order.

@@ -40,8 +40,18 @@ For review and completion, look for an approved contract or equivalent explicit 
 5. Reduce scope by narrowing the claim, workload, assumptions, or problem boundary. Never remove evidence necessary to support a retained claim.
 6. Treat unaddressed issues as limitations or future work unless they invalidate a claim or a stated guarantee.
 7. Do not assume that conferences require less depth than journals. Use the target venue's current scope, submission rules, and relevant accepted papers when available.
-8. Do not invent evidence, novelty, thresholds, or results. Mark unverified claims as hypotheses. Do not revise a decision threshold after seeing results without explicitly documenting the change as exploratory.
+8. Do not invent evidence, novelty, thresholds, or results. Mark unverified claims as hypotheses. Preserve the original threshold and verdict. Label a threshold informed by observed results as retrospective for those results. Propose it separately for any future test.
 9. Put the contribution first. Separate what differs from prior work from what we can learn. A new method, dataset, application, or combination alone does not establish significance. An established method can reveal a limitation, a theoretical boundary, a design tradeoff, or a finding that changes practice.
+
+## Cumulative scope changes
+
+For `review` and `reduce`, compare the first approved contract for this question and stage, the current approved scope and the proposed scope. Include actual work beyond the contract. Distinguish approved amendments, unapproved additions and pending proposals. If the original contract is unavailable, identify the earliest reliable baseline and state what history is missing.
+
+* Has the primary claim or validation question changed? Identify any independent questions added along the way.
+* Which components, proof obligations, baselines and experiments have been added or removed in total? Count distinct obligations when possible. Do not count shared work twice.
+* Does the remaining budget cover the combined outstanding work? Separate known costs from estimates and flag missing information.
+
+Report the cumulative impact alongside the local recommendation. If the combined scope exceeds the budget, propose what to defer or which claim to narrow. Preserve evidence required for retained claims. Refer changes to the underlying premise to `validate-problem reassess`. Leave changes to the contract and stage to the researcher.
 
 ## Operations
 
@@ -80,7 +90,7 @@ Compare actual evidence with the approved contract and original decision criteri
 
 Compare the expected contribution with what the evidence actually establishes. State the conditions under which the finding holds and what remains unknown. For exploratory work, report what the validation resolved. Preserve the original verdict even if a different finding looks valuable.
 
-Check reproducibility. In EXPLORATORY scope report whether the agreed investigation is complete and refer the evidence to `validate-problem review` for the stage decision. In CONFIRMED scope give one supported recommendation.
+Check reproducibility. In EXPLORATORY scope report whether the agreed investigation is complete. Identify any remaining approved checks or stopping condition. When the investigation ends, refer the evidence to `validate-problem review` for stage assessment. Completing the investigation does not confirm the premise. In CONFIRMED scope give one supported recommendation.
 
 * **STOP AND WRITE** when all retained claims have sufficient evidence. Defer optional work.
 * **CONTINUE** when specific evidence is missing. Identify the smallest necessary tasks within budget.
@@ -124,6 +134,10 @@ Explicit exclusions, limitations, and research backlog. State why each exclusion
 
 ## 7. Stopping Criteria
 Conditions for referring completed validation for stage assessment, stopping development and writing, continuing targeted experiments, or closing the hypothesis. Identify unresolved decisions and blockers.
+
+## Optional change history
+
+When asked to record a change, append it to the same contract. Include the date, original contract reference, change and reason, affected claim, evidence and budget impact, and researcher decision. Preserve the original version. Keep proposals separate from approved amendments.
 
 ## Operating boundaries
 

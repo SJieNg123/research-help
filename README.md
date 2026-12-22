@@ -8,29 +8,37 @@ Use these skills to formulate a research question, test its assumptions, set its
 
 ```mermaid
 flowchart TD
-    A[Research interest] --> B[find-problem]
-    B --> C[PROBLEM.md]
-    C --> D[validate-problem]
-    D --> E[VALIDATION.md]
-    E --> F{Recommendation}
-    F -->|Continue validation| D
-    F -->|Reformulate| B
-    F -->|Close| H[Archive]
-    F -->|Proceed| G{Researcher approves?}
-    G -->|Pending| W[Keep current stage]
-    G -->|Yes| I[check-scope define]
-    I --> J[RESEARCH_SCOPE.md]
-    J -->|Scope approved| K[Research execution]
-    K --> L[check-scope complete]
+    A["find-problem"] --> B["validate-problem plan"]
+    B -->|Plan and exploratory stage approved| C["check-scope define · EXPLORATORY"]
+    C -->|Scope approved| D["Run validation"]
+    D --> E["check-scope complete"]
+    E -->|Checks remain within budget| D
+    E -->|Complete or stopped| F["validate-problem review"]
+    F --> G{"Recommendation"}
+    G -->|Continue validation| B
+    G -->|Reformulate| A
+    G -->|Proceed| H{"Researcher approves CONFIRMED?"}
+    H -->|Yes| I["check-scope define · CONFIRMED"]
+    H -->|Pending or declined| J["Keep current stage"]
+    I -->|Scope approved| K["Research execution"]
+    K --> L["check-scope complete"]
     L -->|Continue| K
-    L -->|Reassess| D
-    L -->|Close| H
-    L -->|Stop and write| M[write-paper]
+    L -->|Stop and write| M["write-paper"]
+    L -->|Reassess| N["validate-problem reassess"]
+    N --> G
+    G -->|Close| O{"Researcher approves closure?"}
+    L -->|Close| O
+    O -->|Yes| P["Archive"]
+    O -->|Pending or declined| J
 ```
 
 Start at any step. All records are optional. If a file is missing, the agent first searches available drafts, code, results and decisions. It completes supported work and flags missing or conflicting evidence.
 
 Only `validate-problem` assesses transitions between `EXPLORATORY` and `CONFIRMED`. The researcher approves stage changes, selects directions and decides when to close a project. Approving a validation plan does not confirm the premise.
+
+In `EXPLORATORY`, the scope limits the work needed to test the premise. In `CONFIRMED`, it limits the work needed to support the paper's claims. During scope review or reduction, compare all changes with the original approved scope and the remaining budget.
+
+`validate-problem` distinguishes criteria set before results from interpretations based on known results. It checks whether validation uses independent evidence. The researcher manages experiment execution and may use AI tools. Researchers handle peer review, rebuttals and submission checks themselves.
 
 ## Usage
 

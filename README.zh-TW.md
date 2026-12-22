@@ -8,29 +8,37 @@
 
 ```mermaid
 flowchart TD
-    A[Research interest] --> B[find-problem]
-    B --> C[PROBLEM.md]
-    C --> D[validate-problem]
-    D --> E[VALIDATION.md]
-    E --> F{Recommendation}
-    F -->|Continue validation| D
-    F -->|Reformulate| B
-    F -->|Close| H[Archive]
-    F -->|Proceed| G{Researcher approves?}
-    G -->|Pending| W[Keep current stage]
-    G -->|Yes| I[check-scope define]
-    I --> J[RESEARCH_SCOPE.md]
-    J -->|Scope approved| K[Research execution]
-    K --> L[check-scope complete]
+    A["find-problem"] --> B["validate-problem plan"]
+    B -->|Plan and exploratory stage approved| C["check-scope define · EXPLORATORY"]
+    C -->|Scope approved| D["Run validation"]
+    D --> E["check-scope complete"]
+    E -->|Checks remain within budget| D
+    E -->|Complete or stopped| F["validate-problem review"]
+    F --> G{"Recommendation"}
+    G -->|Continue validation| B
+    G -->|Reformulate| A
+    G -->|Proceed| H{"Researcher approves CONFIRMED?"}
+    H -->|Yes| I["check-scope define · CONFIRMED"]
+    H -->|Pending or declined| J["Keep current stage"]
+    I -->|Scope approved| K["Research execution"]
+    K --> L["check-scope complete"]
     L -->|Continue| K
-    L -->|Reassess| D
-    L -->|Close| H
-    L -->|Stop and write| M[write-paper]
+    L -->|Stop and write| M["write-paper"]
+    L -->|Reassess| N["validate-problem reassess"]
+    N --> G
+    G -->|Close| O{"Researcher approves closure?"}
+    L -->|Close| O
+    O -->|Yes| P["Archive"]
+    O -->|Pending or declined| J
 ```
 
 可以從任一步驟開始。研究紀錄都是選用的。缺少文件時，agent 會先搜尋現有的草稿、程式、實驗結果與決策紀錄，只完成有依據的部分，並列出缺少或互相矛盾的資料。
 
 只有 `validate-problem` 評估是否在 `EXPLORATORY` 與 `CONFIRMED` 之間轉換。研究者核准後才變更階段。核准驗證計畫不代表研究前提已成立。研究方向與結案由研究者決定。
+
+在 `EXPLORATORY` 階段，範圍只涵蓋驗證前提所需的工作。在 `CONFIRMED` 階段，範圍涵蓋支持論文主張所需的工作。審查或縮減範圍時，會對照最初核准的版本，檢查累積變更和剩餘預算。
+
+`validate-problem` 區分事前訂定的判準與看過結果後的解釋，並檢查驗證證據是否獨立。研究者自行安排實驗執行，可使用 AI 工具。論文審稿、回覆審稿意見與投稿規範檢查由研究者親自處理。
 
 ## 使用方式
 

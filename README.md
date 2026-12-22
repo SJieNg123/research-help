@@ -46,6 +46,8 @@ Load the relevant skill folder in your agent. If it supports slash commands, use
 
 `write-paper` first examines how comparable papers present their findings. Every operation gives a separate source record with exact locations, identifies claims based only on abstracts and requests a PDF or excerpt when full text is needed.
 
+During a review, `write-paper` checks whether results can be compared, whether sections agree and what the study adds to prior work. For example, it flags a claim about total service latency if the figure measures inference alone. During revision and polishing, it preserves scientific meaning and earlier corrections. It presents any proposed change in meaning for your approval.
+
 ## Repository structure
 
 ```text
@@ -70,12 +72,15 @@ research-help/
 
 Ask the agent to save research records in your project when needed. You can specify plot names and paths.
 
+For later sessions, ask the agent to save the argument and your decisions in `research/OUTLINE.md`, and the evidence for each claim and open requests in `research/SOURCES.md`. The agent checks existing notes against the current sources and only writes the files you request.
+
 ```text
 research-project/
     research/
         PROBLEM.md
         VALIDATION.md
         OUTLINE.md
+        SOURCES.md
     RESEARCH_SCOPE.md
     figures/
         latency.py

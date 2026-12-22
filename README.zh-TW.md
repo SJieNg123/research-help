@@ -46,6 +46,8 @@ flowchart TD
 
 `write-paper` 會先檢視相近論文的敘事方式。每次操作都會另附來源與原文位置，標示僅依據摘要的主張。若需要全文，會列出待確認項目，並請研究者提供 PDF 或相關段落。
 
+`write-paper` 審查時會檢查結果能否比較、各章節的說法是否一致，以及本研究相對於前人工作的貢獻。例如，若圖表只量測推論延遲，摘要卻把數字當成端到端延遲，agent 會指出兩者的差異。修改與潤稿時會保留原意及已確認的修正。涉及科學含義的變更會另列建議，交由研究者核准。
+
 ## Repo 結構
 
 ```text
@@ -70,12 +72,15 @@ research-help/
 
 需要保存時，請 agent 將研究紀錄寫入目前專案。圖表路徑和檔名可自行指定。
 
+若要在後續對話沿用紀錄，可請 agent 將論述架構與研究者決策存入 `research/OUTLINE.md`，將各項主張的證據與待補資料存入 `research/SOURCES.md`。agent 會依目前的來源核對舊紀錄，只寫入你指定的檔案。
+
 ```text
 research-project/
     research/
         PROBLEM.md
         VALIDATION.md
         OUTLINE.md
+        SOURCES.md
     RESEARCH_SCOPE.md
     figures/
         latency.py

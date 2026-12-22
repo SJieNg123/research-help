@@ -2,7 +2,7 @@
 
 [English](README.md) | 繁體中文
 
-協助研究者找出值得研究的問題、驗證前提、界定論文範圍及繪製圖表。
+協助研究者找出值得研究的問題、驗證前提、界定範圍、撰寫論文及繪製圖表。
 
 ## 整體架構
 
@@ -25,7 +25,7 @@ flowchart TD
     L -->|Continue| K
     L -->|Reassess| D
     L -->|Close| H
-    L -->|Stop and write| M[Write paper]
+    L -->|Stop and write| M[write-paper]
 ```
 
 可以從任一步驟開始。研究紀錄都是選用的。缺少文件時，agent 會先搜尋現有的草稿、程式、實驗結果與決策紀錄，只完成有依據的部分，並列出缺少或互相矛盾的資料。
@@ -41,7 +41,10 @@ flowchart TD
 | [find-problem](skills/find-problem/SKILL.md) | 探索研究問題 · `explore`, `formulate`, `critique`, `compare` | `/find-problem explore 固定的聚合排程在什麼情況下會失效？` |
 | [validate-problem](skills/validate-problem/SKILL.md) | 驗證研究前提 · `plan`, `review`, `reassess` | `/validate-problem plan 以固定排程為基準，設計兩週內能完成的驗證。` |
 | [check-scope](skills/check-scope/SKILL.md) | 界定研究範圍 · `define`, `review`, `reduce`, `complete` | `/check-scope reduce 閱讀草稿，找出可以省略的實驗。` |
+| [write-paper](skills/write-paper/SKILL.md) | 依領域與證據撰寫論文 · `outline`, `draft`, `review`, `revise`, `polish` | `/write-paper outline 比較資安與理論論文如何引入相近的研究結果，再為這篇論文擬定大綱。` |
 | [make-fig](skills/make-fig/SKILL.md) | 使用 SciencePlots 繪圖，預設為 IEEE 樣式與向量 PDF | `/make-fig 讀取 results.csv，以 clients 為橫軸、latency_ms 為縱軸，輸出 figures/latency.pdf` |
+
+`write-paper` 會先檢視相近論文的敘事方式。每次操作都會另附來源與原文位置，標示僅依據摘要的主張。若需要全文，會列出待確認項目，並請研究者提供 PDF 或相關段落。
 
 ## Repo 結構
 
@@ -54,6 +57,12 @@ research-help/
         find-problem/SKILL.md
         validate-problem/SKILL.md
         check-scope/SKILL.md
+        write-paper/
+            SKILL.md
+            references/
+                research-types.md
+                narrative.md
+                scientific-writing.md
         make-fig/SKILL.md
 ```
 
@@ -66,6 +75,7 @@ research-project/
     research/
         PROBLEM.md
         VALIDATION.md
+        OUTLINE.md
     RESEARCH_SCOPE.md
     figures/
         latency.py

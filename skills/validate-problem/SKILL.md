@@ -19,12 +19,22 @@ Complete all supported parts. For each unresolved item, write **Insufficient inf
 
 Use the researcher's language. Keep decisions with the researcher. Do not assign numerical scores to research directions.
 
+## Timing and use of evidence
+
+For each material decision, identify the evidence already seen, the criteria in force and their dates or versions. Use only the labels supported by the record.
+
+* **Prospective** describes a criterion fixed before the relevant results became available. Record approval separately. Do not claim preregistration without a record.
+* **Retrospective** describes an interpretation or criterion informed by known results. Keep the original verdict visible. Later approval cannot make the same analysis prospective.
+* **Independent validation** tests a question on evidence that did not inform the hypothesis, design or criteria. Identify the new or held out evidence, check for overlap and state what is independent. Reanalysing the same observations cannot supply independent validation.
+
+Timing and independence are separate. A prospective test can also provide independent validation. If timing or independence is unclear, state the uncertainty and withhold the corresponding label. These labels do not determine research stage.
+
 ## Operations
 
 ### plan
 
 1. Identify the question, expected contribution and assumptions on which they depend. Reuse existing evidence. Prioritize assumptions whose failure would change the decision.
-2. Select relevant checks below. Identify the checks essential to the decision before inspecting new results. Explain exclusions.
+2. Select relevant checks below. List known results that informed the plan. Identify essential checks before inspecting new outcomes. Explain exclusions and identify any fresh evidence needed to test a hypothesis suggested by earlier results.
 3. Propose the smallest credible test for each unresolved essential assumption. Specify the baseline, setting, data, metric or proof obligation, uncertainties and conditions for PASS, FAIL and INCONCLUSIVE. Justify any proposed threshold independently of the results.
 4. Propose a time and resource budget, iteration limit, exclusions and stopping conditions. Leave unsupported limits open. Return a DRAFT plan for researcher approval. A plan alone does not authorize experiments, implementation or a stage change.
 
@@ -49,6 +59,8 @@ Preserve the original verdict. Identify the failed or uncertain premise. Disting
 Adapt checks to the question. For systems, examine workloads and bottlenecks. For security, inspect trust assumptions, adversary capabilities and existing protections. For ML, examine data splits, baselines, variation and compute costs. For theory, examine definitions, known results, special cases and counterexamples. For empirical studies, check sampling, confounding and reproducibility. Do not impose performance metrics on a theoretical claim.
 
 For each check report evidence, limitations and one outcome. Use PASS for support, FAIL for contrary evidence, INCONCLUSIVE for missing, conflicting or invalid evidence, and NOT APPLICABLE only for a justified exclusion. An absent result cannot justify exclusion.
+
+For quantitative findings, report the observed effect and uncertainty when available. Distinguish the approved decision rule, practical importance and statistical significance. A missed target can justify stopping under the agreed rule while the true effect remains uncertain. A nonsignificant test alone cannot establish that an effect is absent or negligible.
 
 ## Recommendations
 
@@ -78,5 +90,5 @@ When asked to save, use `research/VALIDATION.md`. Keep the project scope contrac
 3. Minimum validation design and baselines
 4. Essential checks, decision criteria and approval basis
 5. Budget, exclusions and stopping conditions
-6. Evidence, outcomes, uncertainty and missing information
+6. Evidence, timing, reuse or independence, outcomes, uncertainty and missing information
 7. Recommendation, stage assessment and researcher decision history

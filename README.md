@@ -4,7 +4,18 @@ English | [繁體中文](README.zh-TW.md)
 
 Use these skills to formulate a research question, test its assumptions, set its scope, write a paper and plot results.
 
+## Design principles
+
+1. **Contribution first.** State what readers could learn and which decision that knowledge could change.
+2. **Problem before solution.** Check who faces the problem and how well existing methods address it.
+3. **Evidence before investment.** Test the assumption most likely to change the decision to proceed.
+4. **Minimum sufficient scope.** Keep the smallest design that supports the claim and all evidence needed to test it.
+5. **Traceable evidence.** Link each material claim to the source passage, experiment or proof that supports it.
+6. **Researcher authority.** The researcher chooses the direction, approves scope and stage changes, and decides when to stop.
+
 ## Overall architecture
+
+Start at any step. All records are optional. If a file is missing, the agent first searches available drafts, code, results and decisions. It completes supported work and flags missing or conflicting evidence.
 
 ```mermaid
 flowchart TD
@@ -14,7 +25,10 @@ flowchart TD
     D --> E["check-scope complete"]
     E -->|Checks remain within budget| D
     E -->|Complete or stopped| F["validate-problem review"]
-    F --> G{"Recommendation"}
+    F --> Q{"Enough evidence to recommend?"}
+    Q -->|Insufficient information| R["List missing evidence"]
+    R -->|Evidence available| F
+    Q -->|Yes| G{"Recommendation"}
     G -->|Continue validation| B
     G -->|Reformulate| A
     G -->|Proceed| H{"Researcher approves CONFIRMED?"}
@@ -25,22 +39,47 @@ flowchart TD
     L -->|Continue| K
     L -->|Stop and write| M["write-paper"]
     L -->|Reassess| N["validate-problem reassess"]
-    N --> G
+    N --> Q
     G -->|Close| O{"Researcher approves closure?"}
     L -->|Close| O
     O -->|Yes| P["Archive"]
     O -->|Pending or declined| J
+    D -.-> T["make-fig"]
+    K -.-> T
+    M -.-> T
 ```
 
-Start at any step. All records are optional. If a file is missing, the agent first searches available drafts, code, results and decisions. It completes supported work and flags missing or conflicting evidence.
+Dotted arrows show where you can call `make-fig` on request. If the evidence cannot support a recommendation, the agent lists the missing inputs and leaves the decision open. Resume the review when those inputs are available. This differs from `CONTINUE VALIDATION`, which requires a specific test within budget.
 
-Only `validate-problem` assesses transitions between `EXPLORATORY` and `CONFIRMED`. The researcher approves stage changes, selects directions and decides when to close a project. Approving a validation plan does not confirm the premise.
+## Available skills
 
-In `EXPLORATORY`, the scope limits the work needed to test the premise. In `CONFIRMED`, it limits the work needed to support the paper's claims. During scope review or reduction, compare all changes with the original approved scope and the remaining budget.
+### `find-problem`
 
-`validate-problem` distinguishes criteria set before results from interpretations based on known results. It checks whether validation uses independent evidence. The researcher manages experiment execution and may use AI tools. Researchers handle peer review, rebuttals and submission checks themselves.
+The Contribution Test asks what either outcome would teach us, who could use the finding and whether a simpler approach would answer the question. When transferring a technique from another field, check for independent evidence of the need and test whether the technique's assumptions hold in the new setting.
 
-## Usage
+### `validate-problem`
+
+The seven checks cover validity, existence, significance, existing alternatives, headroom, feasibility and contribution viability. Select those that apply to the question. Track when the criteria were set and whether the evidence is independent of the work that shaped the hypothesis.
+
+The four possible recommendations are `PROCEED`, `CONTINUE VALIDATION`, `REFORMULATE` and `CLOSE`. Only `validate-problem` assesses stage transitions. Approving a validation plan alone leaves the stage unchanged.
+
+### `check-scope`
+
+In `EXPLORATORY`, limit work to testing the premise. In `CONFIRMED`, plan the evidence needed to support the paper's claims. Apply the Deletion Test by asking what would break if a proposed change were omitted. Classify it as `REQUIRED`, `SUPPORTING`, `BACKLOG` or `REJECT` when the evidence permits.
+
+Compare cumulative changes with the original approved scope and remaining budget. Use the agreed stopping criteria to decide when to return for validation or recommend writing, further work, reassessment or closure.
+
+### `write-paper`
+
+`write-paper` first examines how comparable papers present their findings. Every operation gives a separate source record with exact locations, identifies claims based only on abstracts and requests a PDF or excerpt when full text is needed.
+
+During a review, `write-paper` checks whether results can be compared, whether sections agree and what the study adds to prior work. For example, it flags a claim about total service latency if the figure measures inference alone. During revision and polishing, it preserves scientific meaning and earlier corrections. It presents any proposed change in meaning for your approval.
+
+### `make-fig`
+
+Plot data or equations with Matplotlib and SciencePlots. The defaults are IEEE style and vector PDF. You can choose the style and format independently. The agent checks the rendered figure and saves the Python script alongside it so you can reproduce the plot.
+
+## Usage and examples
 
 Load the relevant skill folder in your agent. If it supports slash commands, use the examples below. Otherwise, ask it to read the linked `SKILL.md` and give the same operation and context.
 
@@ -51,10 +90,6 @@ Load the relevant skill folder in your agent. If it supports slash commands, use
 | [check-scope](skills/check-scope/SKILL.md) | Set the scope of a paper · `define`, `review`, `reduce`, `complete` | `/check-scope reduce Read the draft and identify optional experiments.` |
 | [write-paper](skills/write-paper/SKILL.md) | Adapt the manuscript to the field and evidence · `outline`, `draft`, `review`, `revise`, `polish` | `/write-paper outline Compare how security and theory papers introduce similar results. Propose an outline for our manuscript.` |
 | [make-fig](skills/make-fig/SKILL.md) | Plot with SciencePlots. Defaults to IEEE style and vector PDF. | `/make-fig Plot latency_ms against clients from results.csv as figures/latency.pdf` |
-
-`write-paper` first examines how comparable papers present their findings. Every operation gives a separate source record with exact locations, identifies claims based only on abstracts and requests a PDF or excerpt when full text is needed.
-
-During a review, `write-paper` checks whether results can be compared, whether sections agree and what the study adds to prior work. For example, it flags a claim about total service latency if the figure measures inference alone. During revision and polishing, it preserves scientific meaning and earlier corrections. It presents any proposed change in meaning for your approval.
 
 ## Repository structure
 
@@ -94,3 +129,7 @@ research-project/
         latency.py
         latency.pdf
 ```
+
+## Researcher and AI responsibilities
+
+The agent can organize evidence, propose tests, flag gaps and help revise a manuscript. The researcher approves decisions and manages experiment execution, with AI tools if useful. Researchers handle peer review, rebuttals and submission checks themselves.

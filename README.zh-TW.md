@@ -98,6 +98,7 @@ research-help/
     LICENSE
     README.md
     README.zh-TW.md
+    check_consistency.py
     skills/
         find-problem/SKILL.md
         validate-problem/SKILL.md
@@ -110,6 +111,8 @@ research-help/
                 scientific-writing.md
         make-fig/SKILL.md
 ```
+
+修改共用段落後，請在專案根目錄執行 `python3 check_consistency.py`。
 
 ## 研究專案的檔案結構
 

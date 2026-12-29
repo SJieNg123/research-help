@@ -98,6 +98,7 @@ research-help/
     LICENSE
     README.md
     README.zh-TW.md
+    check_consistency.py
     skills/
         find-problem/SKILL.md
         validate-problem/SKILL.md
@@ -110,6 +111,8 @@ research-help/
                 scientific-writing.md
         make-fig/SKILL.md
 ```
+
+After editing shared sections, run `python3 check_consistency.py` from the repository root.
 
 ## Research project files
 

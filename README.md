@@ -77,7 +77,7 @@ During a review, `write-paper` checks whether results can be compared, whether s
 
 ### `make-fig`
 
-Plot data or equations with Matplotlib and SciencePlots. The defaults are IEEE style and vector PDF. Choose style, format and column width independently. Raster output uses the style resolution unless specified. For repeated measurements, specify the statistic and any error bars or keep the individual observations. The agent checks the rendered figure and saves the Python script alongside it so you can reproduce the plot.
+Plot data or equations with Matplotlib and SciencePlots. The defaults are IEEE style and vector PDF. Choose style, format and column width independently. Raster output uses the requested resolution, then the style setting. If both are absent, use 600 dpi for line art and 300 dpi for other images. For repeated measurements, specify the statistic and any error bars or keep the individual observations. The agent checks the rendered figure and saves the Python script alongside it so you can reproduce the plot.
 
 ## Usage and examples
 
@@ -115,7 +115,7 @@ research-help/
 
 Ask the agent to save research records in your project when needed. You can specify plot names and paths.
 
-For multiple questions, use separate sections in the same problem and validation files. Reuse IDs for questions (`Q1`), hypotheses (`H1`), claims (`C1`), evidence (`E1`) and sources (`S1`). Older records without IDs still work. Closing a validation leaves the research direction open unless the researcher also archives it.
+For multiple questions, use separate sections in the same problem and validation files. IDs are unique across the project. Reuse IDs for questions (`Q1`), hypotheses (`H1`), claims (`C1`), evidence (`E1`) and sources (`S1`). Older records without IDs still work. Closing a validation leaves the research direction open unless the researcher also archives it.
 
 For later sessions, ask the agent to save the argument and your decisions in `research/OUTLINE.md`, and the evidence for each claim and open requests in `research/SOURCES.md`. The agent checks existing notes against the current sources and only writes the files you request.
 

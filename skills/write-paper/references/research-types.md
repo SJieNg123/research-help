@@ -11,7 +11,7 @@ Start with the question a reader must resolve to accept the contribution. A subj
 5. Choose the structure that serves this contribution. If competing patterns fit, state the tradeoff and explain the choice. If that choice would change the main contribution, ask the researcher. Revisit it if the evidence changes.
 6. If comparable full texts are unavailable, mark field practice as unverified. Use the author's existing structure or propose a provisional outline based on the evidence. Continue safe local edits. Do not invent consensus or require a separate literature survey.
 
-For a new outline or substantial rewrite, summarize the assessment in a few lines. Record the intended reader, sources, observed pattern, selected emphasis and any departure. For a local polish, keep the assessment brief. Return the clean passage with its separate source note. Record any reused field assessment and its underlying examples. If unavailable full texts block a material comparison, ask the researcher for the papers and explain which structural choices depend on them.
+For a new outline or substantial rewrite, summarize the assessment in a few lines. Record the intended reader, sources, observed pattern, selected emphasis and any departure. Record any reused field assessment and its underlying examples. If unavailable full texts block a material comparison, ask the researcher for the papers and explain which structural choices depend on them.
 
 ## Separate style from scientific evidence
 

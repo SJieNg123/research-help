@@ -21,11 +21,15 @@ Use the researcher's language. Keep decisions with the researcher. Do not assign
 
 ## Traceable decisions
 
-Reuse project IDs for questions (`Q1`), hypotheses (`H1`), claims (`C1`), evidence (`E1`) and publications (`S1`). Keep IDs for wording changes. Give a materially different item a fresh ID and link its predecessor. Never recycle retired IDs. For older records, use exact locations until a mapping is clear. No migration or file creation is required.
+IDs are unique across the project. Check existing and archived records before assigning an ID. Reuse the same ID for the same item across questions and files. Use IDs for questions (`Q1`), hypotheses (`H1`), claims (`C1`), evidence (`E1`) and publications (`S1`). Keep IDs for wording changes. Give a materially different item a fresh ID and link its predecessor. Never recycle retired IDs. For older records, use exact locations until a mapping is clear. No migration or file creation is required.
 
 For each material judgment about prior work or novelty, cite the source and passage inspected. Label access as **Full text consulted**, **Partial text**, **Abstract only**, **Secondary source**, **Researcher supplied** or **Metadata only**. Identify abstract use even for supplied papers. Limit conclusions to what the passage establishes. Leave novelty unverified when coverage or access is insufficient.
 
+## Response format
+
 Start each response with the operation, question and ID if known, current stage, record status and recommendation. Mark missing facts as unknown. For `plan`, state that the plan is a draft and the recommendation is pending. For an unresolved review, leave the recommendation open.
+
+## Authority of the validation plan
 
 For EXPLORATORY work, the approved validation plan for this question and version governs the criteria, budget and stopping conditions. Cite it or an equivalent explicit approval when the file is absent. A scope summary cannot override it. Report discrepancies. If approvals conflict and supersession is unclear, withhold affected judgments.
 

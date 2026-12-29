@@ -19,7 +19,7 @@ Treat publication style and file type independently.
 
 1. Always use Matplotlib with SciencePlots. Import scienceplots to register the styles. If needed, install both in the project environment with `python -m pip install matplotlib SciencePlots`. If unavailable, report the dependency issue.
 2. Start with `['science', 'ieee']`. If the user names another SciencePlots style, replace `'ieee'` with that style. For plain SciencePlots use `['science']`. If a requested venue has no preset, use `'science'` with supplied venue settings or ask for the missing specifications.
-3. Use vector PDF unless the user specifies another file type or filename extension. For raster images use the requested DPI or the effective style setting. When `savefig.dpi` is `figure`, use the figure DPI. Report the resolution and check any explicit minimum at publication size.
+3. Use vector PDF unless the user specifies another file type or filename extension. For raster output, use the requested DPI first. Otherwise check the selected styles in order, with later values overriding earlier ones. Use an explicit numeric `savefig.dpi`, then a style's `figure.dpi` if the save setting is absent or `figure`. If neither sets a number, use 600 dpi for line art and 300 dpi for other images. Pass the chosen DPI to `savefig` explicitly. Check the saved pixel dimensions against any minimum at publication size and report shortfalls.
 4. Keep the preset size by default. For single or double column plots, use the supplied width or the target template's column or text width. Ask if the required width is unknown. Set `figsize` in inches, adjust height and check the saved page size. For an exact width, set `savefig.bbox` to `None` inside the style context so automatic cropping cannot change it.
 5. If the LaTeX executable, format or a dependency is missing, report the specific diagnostic and retry once with `no-latex` after the publication style. Preserve the original error if recovery fails. Surface invalid labels, syntax errors and unknown failures for correction. Never silently change mathematical meaning.
 6. For PDF output with native Matplotlib text, set `pdf.fonttype` to 42 inside the local context. Inspect the exported PDF with `pdffonts` or equivalent when available. Report actual font names, types and embedding, including any Type 3 or unembedded fonts. If inspection is unavailable, mark the result unverified. A setting alone cannot verify the output.
@@ -34,7 +34,7 @@ Treat publication style and file type independently.
 
 ## Example
 
-This example uses the default width. For an IEEE template with a 3.5 inch column and a 7.16 inch text area, use `plot(3.5)` for one column or `plot(7.16)` for two. Check the actual template before choosing either width. The surrounding workflow still requires inspection of the saved file.
+This example uses the default width. For an IEEE template with a 3.5 inch column and a 7.16 inch text area, use `plot(3.5)` for one column or `plot(7.16)` for two. Check the actual template before choosing either width. For a raster example use `plot(3.5, "line.png")`. Inspect the saved file in either case.
 
 ```python
 from shutil import which
@@ -45,7 +45,17 @@ import scienceplots
 styles = ["science", "ieee"]
 
 
-def render(width=None, native=False):
+def raster_dpi(styles, line_art=True):
+    settings = {}
+    for name in styles:
+        settings.update(plt.style.library[name])
+    dpi = settings.get("savefig.dpi", "figure")
+    if dpi == "figure":
+        return settings.get("figure.dpi", 600 if line_art else 300)
+    return dpi
+
+
+def render(width, output, native=False):
     active = styles + (["no-latex"] if native else [])
     with plt.style.context(active):
         if not plt.rcParams["text.usetex"]:
@@ -62,7 +72,10 @@ def render(width=None, native=False):
             ax.set_ylabel("Amplitude (V)")
             ax.legend()
             fig.tight_layout()
-            fig.savefig("ieee_figure.pdf")
+            if output.lower().endswith((".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp")):
+                fig.savefig(output, dpi=raster_dpi(active))
+            else:
+                fig.savefig(output)
         finally:
             plt.close(fig)
 
@@ -70,26 +83,27 @@ def render(width=None, native=False):
 def missing_dependency(exc):
     for line in str(exc).splitlines():
         msg = line.lower()
+        if "missing cm-super package" in msg:
+            return "Missing cm-super package (type1ec.sty)."
         if ("can't find the format file" in msg
                 or ("latex error: file" in msg and "not found" in msg)
-                or ("could not be found" in msg and "latex" in msg)
-                or ("dvipng" in msg and "not found" in msg)):
-            return line.strip()
+                or ("could not be found" in msg and ("latex" in msg or "dvipng" in msg))):
+            return line.strip().rstrip(".") + "."
     return None
 
 
-def plot(width=None):
+def plot(width=None, output="ieee_figure.pdf"):
     if which("latex") is None:
         print("LaTeX executable missing. Using native Matplotlib text.")
-        return render(width, native=True)
+        return render(width, output, native=True)
     try:
-        render(width)
+        render(width, output)
     except RuntimeError as exc:
         reason = missing_dependency(exc)
         if not reason:
             raise
-        print(str(exc).splitlines()[0], reason, "Using native Matplotlib text.")
-        render(width, native=True)
+        print(reason, "Using native Matplotlib text.")
+        render(width, output, native=True)
 
 
 if __name__ == "__main__":

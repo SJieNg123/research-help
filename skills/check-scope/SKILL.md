@@ -21,7 +21,7 @@ Use the researcher's language. Keep decisions with the researcher. Do not assign
 
 ## Traceable decisions
 
-Reuse project IDs for questions (`Q1`), hypotheses (`H1`), claims (`C1`), evidence (`E1`) and publications (`S1`). Keep IDs for wording changes. Give a materially different item a fresh ID and link its predecessor. Never recycle retired IDs. For older records, use exact locations until a mapping is clear. No migration or file creation is required.
+IDs are unique across the project. Check existing and archived records before assigning an ID. Reuse the same ID for the same item across questions and files. Use IDs for questions (`Q1`), hypotheses (`H1`), claims (`C1`), evidence (`E1`) and publications (`S1`). Keep IDs for wording changes. Give a materially different item a fresh ID and link its predecessor. Never recycle retired IDs. For older records, use exact locations until a mapping is clear. No migration or file creation is required.
 
 For each material judgment about prior work or novelty, cite the source and passage inspected. Label access as **Full text consulted**, **Partial text**, **Abstract only**, **Secondary source**, **Researcher supplied** or **Metadata only**. Identify abstract use even for supplied papers. Limit conclusions to what the passage establishes. Leave novelty unverified when coverage or access is insufficient.
 
@@ -133,7 +133,7 @@ Identify the closest prior work and the precise difference that enables the cont
 Essential components, assumptions, and interfaces. Explain why each component is needed. Identify the simplest competing approach. In exploratory scope, specify only the minimum validation setup.
 
 ## 5. Required Evidence
-**EXPLORATORY** Cite the approved plan version and relevant check IDs or locations only.
+**EXPLORATORY** Cite only the approved plan version and the exact locations of the relevant checks.
 
 **CONFIRMED** Map claim IDs to evidence IDs, required experiments, baselines, metrics, proofs and decision criteria. Record criteria before results are available. Include practical improvement where relevant. For each budget item record approved, consumed and remaining amounts, unit, date and source or unknown.
 

@@ -13,13 +13,14 @@ Help a reader understand what the study establishes, why it matters and where th
 
 Accept `/write-paper [operation] [section or file] [context]`. Use an explicit operation when given. Otherwise infer it only when the intended action is clear. If the choice would change the author's claims or authorize an edit, clarify it first.
 
-Use the manuscript language for manuscript text. Discuss decisions in the researcher's language. Return proposed text unless the researcher requests file edits. Do not run experiments, change research scope or approve a research stage.
+Use the manuscript language for manuscript text. Discuss decisions in the researcher's language. Return proposed text unless the researcher requests file edits. Do not run experiments, change research scope or approve a research stage. Review only the author's own manuscript for writing and evidence. Leave formal peer review, rebuttals and submission compliance checks to the researcher.
 
 ## Before writing
 
 1. Read the supplied text and find the relevant project sources. Look for a manuscript, results, proofs, figures, author notes and any scope or validation records. No specific file is required. Identify the manuscript version the researcher wants to edit. Check which results and proofs belong to it. Keep conflicting versions separate. Distinguish planned work from completed work.
-2. Identify the field, intended readers, paper type, target venue if supplied and the contribution the evidence supports. Read `references/research-types.md`. Check how comparable papers guide readers to a result before choosing a structure or editing prose. Reuse a relevant previous assessment when the field, audience and contribution have not changed.
-3. State the proposed central message in one sentence. Compare it with what the manuscript says. If they conflict, report the discrepancy before changing the main claim. When the evidence is incomplete, keep the claim provisional.
+2. Match the work to the requested operation. For `outline` and substantial `revise`, assess the field, readers, venue if supplied, contribution and how comparable papers present their evidence. Reuse a verified assessment if still applicable. For a substantial `draft` or `review`, do this only when structure or positioning depends on it. Skip the field survey for `polish` and local drafting or editing.
+3. When planning or assessing the central argument, state the supported message in one sentence and compare it with the manuscript. Flag conflicts before proposing changes. Keep uncertain claims provisional. For a local edit, preserve the intended meaning without inferring a claim for the whole paper.
+
 4. Apply the requested operation only. Do not turn a local edit into a full rewrite. If a missing source prevents a judgment, mark that item **Insufficient information**, explain the consequence and continue with the supported work.
 
 ## Optional project records
@@ -28,7 +29,7 @@ Read relevant entries in `research/OUTLINE.md` and `research/SOURCES.md` when th
 
 If a result, claim, assumption, source version or locator changes, recheck only the affected entries and linked passages. Mark unresolved support **Needs recheck** in the response. Preserve earlier researcher decisions and flag any conflict for the researcher. Never infer approval from a draft.
 
-Create or update only the records explicitly requested. Use stable claim and source IDs across sessions. Keep detailed source mappings in `SOURCES.md` when both files are requested. If only the outline is requested, include the relevant source rows and open requests with it. If neither file is requested, return the notes in the response only.
+Create or update only the records explicitly requested. Reuse project IDs for questions (`Q1`), hypotheses (`H1`), claims (`C1`), evidence (`E1`) and publications (`S1`). Keep IDs for wording changes. Give a materially different item a fresh ID and link its predecessor. Never recycle retired IDs. For older records, use exact locations until a mapping is clear. No migration or file creation is required. Use the same IDs in the outline, manuscript notes and source record. Keep internal IDs outside the manuscript unless requested. Keep detailed source mappings in `SOURCES.md` when both files are requested. If only the outline is requested, include the relevant source rows and open requests with it. If neither file is requested, return the notes in the response only.
 
 Use these minimal layouts when useful. Omit empty items.
 
@@ -74,15 +75,25 @@ Use a compact table. A single sentence with a source and locator is enough for a
 5. Request missing local evidence, such as a run configuration or analysis script, separately under **Project evidence needed**. Identify the affected claim and the missing field. Reuse existing requests and do not ask again for material already supplied.
 6. When a document arrives, inspect the requested passages and their qualifications. Update the affected claims, citations and source rows. Flag contradictions with the abstract or earlier edition. Close a request only after checking the relevant evidence.
 
+## Contract check during manuscript review
+
+For each substantive claim in the requested material, map its ID or exact passage to the approved contract for the same question, including approved amendments. Distinguish claims within scope, supported unexpected findings awaiting approval, unapproved additions and overclaims. Assess evidence separately from approval. A supported new finding may warrant discussion. Never silently remove it or expand the contract. If no approved baseline is available, leave scope fit unresolved and continue the evidence review.
+
 ## Operations
 
-Read `references/scientific-writing.md` for all operations. Read `references/narrative.md` for `outline`, `draft`, `review` and `revise`. Apply the comparison check whenever the output could imply a comparison, including an outline, a caption or a review comment.
+Load references by task. Keep source tracing, protection of scientific meaning and checks for implied comparisons in every operation.
+
+* `references/research-types.md` only for a field assessment as defined above.
+* `references/narrative.md` for outlines and reviews, or for drafting and revision that affect structure or positioning.
+* `references/scientific-writing.md` for drafting, review, revision and polish. For an outline, consult it when evaluating comparisons or scientific precision.
+
+For `polish`, load only the scientific writing reference. For a local draft use it alone unless the requested text requires narrative guidance.
 
 | Operation | Scope | Return |
 | --- | --- | --- |
 | `outline` | Choose a narrative and position the contribution against the closest work. Trace each proposed claim to evidence. | Central message, rationale, section purposes, evidence placement and gaps. |
 | `draft` | Write the requested passage. Check its positioning where relevant and compare new claims with linked passages. | Manuscript text and any missing support separately. |
-| `review` | Examine the argument, positioning, comparisons and consistency throughout the requested material. Follow relevant links to available evidence. | Prioritized findings with locations, impact and minimal corrections. State coverage. Leave the manuscript unchanged. |
+| `review` | Check contract fit, the argument, positioning, comparisons and consistency throughout the requested material. Follow relevant links to available evidence. | Prioritized findings with locations, impact and minimal corrections. State coverage. Leave the manuscript unchanged. |
 | `revise` | Improve order, emphasis and transitions within scope. Check the changed passages, affected references and prior corrections against the original. | Revised text, a short change summary and any proposals that require approval. |
 | `polish` | Edit wording and punctuation only. Compare the result with the original. Preserve order, emphasis and references. | Clean text. Flag ambiguity, unsupported comparisons or conflicts separately. |
 

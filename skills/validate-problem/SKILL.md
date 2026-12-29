@@ -19,6 +19,16 @@ Complete all supported parts. For each unresolved item, write **Insufficient inf
 
 Use the researcher's language. Keep decisions with the researcher. Do not assign numerical scores to research directions.
 
+## Traceable decisions
+
+Reuse project IDs for questions (`Q1`), hypotheses (`H1`), claims (`C1`), evidence (`E1`) and publications (`S1`). Keep IDs for wording changes. Give a materially different item a fresh ID and link its predecessor. Never recycle retired IDs. For older records, use exact locations until a mapping is clear. No migration or file creation is required.
+
+For each material judgment about prior work or novelty, cite the source and passage inspected. Label access as **Full text consulted**, **Partial text**, **Abstract only**, **Secondary source**, **Researcher supplied** or **Metadata only**. Identify abstract use even for supplied papers. Limit conclusions to what the passage establishes. Leave novelty unverified when coverage or access is insufficient.
+
+Start each response with the operation, question and ID if known, current stage, record status and recommendation. Mark missing facts as unknown. For `plan`, state that the plan is a draft and the recommendation is pending. For an unresolved review, leave the recommendation open.
+
+For EXPLORATORY work, the approved validation plan for this question and version governs the criteria, budget and stopping conditions. Cite it or an equivalent explicit approval when the file is absent. A scope summary cannot override it. Report discrepancies. If approvals conflict and supersession is unclear, withhold affected judgments.
+
 ## Timing and use of evidence
 
 For each material decision, identify the evidence already seen, the criteria in force and their dates or versions. Use only the labels supported by the record.
@@ -36,7 +46,8 @@ Timing and independence are separate. A prospective test can also provide indepe
 1. Identify the question, expected contribution and assumptions on which they depend. Reuse existing evidence. Prioritize assumptions whose failure would change the decision.
 2. Select relevant checks below. List known results that informed the plan. Identify essential checks before inspecting new outcomes. Explain exclusions and identify any fresh evidence needed to test a hypothesis suggested by earlier results.
 3. Propose the smallest credible test for each unresolved essential assumption. Specify the baseline, setting, data, metric or proof obligation, uncertainties and conditions for PASS, FAIL and INCONCLUSIVE. Justify any proposed threshold independently of the results.
-4. Propose a time and resource budget, iteration limit, exclusions and stopping conditions. Leave unsupported limits open. Return a DRAFT plan for researcher approval. A plan alone does not authorize experiments, implementation or a stage change.
+4. For empirical comparisons, specify the experimental unit, sources of variation, independent repetitions, pairing and how to estimate variation across runs. Relate expected precision to the smallest meaningful effect and the decision threshold. If precision is unknown, propose a pilot or report the uncertainty. Define when noise leaves the decision inconclusive. Skip irrelevant statistical requirements for proofs or deterministic checks.
+5. Propose a time and resource budget, iteration limit, exclusions and stopping conditions. Leave unsupported limits open. Return a DRAFT plan for researcher approval. A plan alone does not authorize experiments, implementation or a stage change.
 
 ### review
 
@@ -81,14 +92,22 @@ This skill owns stage assessment. The researcher approves changes. Keep record s
 4. If new evidence undermines a CONFIRMED premise, flag the affected conclusion immediately. Recommend reassessment and a return to EXPLORATORY if further validation is justified, or recommend closure. Do not silently downgrade, continue relying on disputed evidence or reopen a closed record.
 5. When authorized to save a decision, append the date, question, previous stage, proposed stage, evidence, recommendation, researcher decision and resulting stage. Record pending or rejected decisions without changing the current stage. Preserve history. Only the researcher can approve or close a record.
 
+If the researcher explicitly approves a plan or decision and an existing validation record lacks it, offer once to record that decision. Skip the reminder if saving was requested, declined or already completed. Approval alone does not authorize a file edit.
+
 ## Validation record
 
 When asked to save, use `research/VALIDATION.md`. Keep the project scope contract unchanged. Report record status, current stage and decision history separately.
 
-1. Research question and expected contribution
-2. Critical assumptions and consequences of failure
+When saving several questions in one file, use a separate section per question ID with its own status and history. Preserve earlier sections. A reformulation gets a new question ID linked to the original.
+
+1. Question ID, research question and expected contribution
+2. Hypothesis IDs, critical assumptions and consequences of failure
 3. Minimum validation design and baselines
 4. Essential checks, decision criteria and approval basis
-5. Budget, exclusions and stopping conditions
-6. Evidence, timing, reuse or independence, outcomes, uncertainty and missing information
+5. Budget by resource and unit, approved limits, usage, remaining amounts, source and date, exclusions and stopping conditions
+6. Evidence IDs linked to hypotheses and claim IDs where applicable, timing, independence, outcomes, uncertainty and gaps
 7. Recommendation, stage assessment and researcher decision history
+
+## Closure record
+
+When the researcher closes a validation and requests a saved record, append the date, question ID, decision and reason, conditions tested, evidence IDs, supported and unsupported findings, remaining uncertainties and conditions for reopening. Keep an inconclusive result inconclusive even when resources run out. Mark only that validation CLOSED. Archiving a direction in `PROBLEM.md` or closing a scope contract requires a separate researcher decision.

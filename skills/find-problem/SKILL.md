@@ -19,10 +19,16 @@ Complete all supported parts. For each unresolved item, write **Insufficient inf
 
 Use the researcher's language. Keep decisions with the researcher. Do not assign numerical scores to research directions.
 
+## Traceable decisions
+
+Reuse project IDs for questions (`Q1`), hypotheses (`H1`), claims (`C1`), evidence (`E1`) and publications (`S1`). Keep IDs for wording changes. Give a materially different item a fresh ID and link its predecessor. Never recycle retired IDs. For older records, use exact locations until a mapping is clear. No migration or file creation is required.
+
+For each material judgment about prior work or novelty, cite the source and passage inspected. Label access as **Full text consulted**, **Partial text**, **Abstract only**, **Secondary source**, **Researcher supplied** or **Metadata only**. Identify abstract use even for supplied papers. Limit conclusions to what the passage establishes. Leave novelty unverified when coverage or access is insufficient.
+
 ## Starting points
 
 1. For an observed problem, identify who experiences it, under which conditions, what they do now and what remains unresolved.
-2. For a preferred technology, identify its capabilities and assumptions. Look for an independently documented need and check simpler alternatives. Allow the conclusion that no suitable problem has emerged.
+2. For a preferred technology, identify its capabilities and assumptions. Check whether those assumptions hold in the target setting. Flag any assumption that still needs evidence. Look for an independently documented need and check simpler alternatives. Allow the conclusion that no suitable problem has emerged.
 3. For an open question, identify the unexplained observation, conflicting evidence, missing explanation or theoretical boundary. Separate a gap in the literature from a gap in knowledge.
 
 Compare the closest relevant work on its question, assumptions, methods, evidence and limitations. Cite primary sources when available. State the limits of the search. A missing search result cannot establish novelty.
@@ -72,12 +78,16 @@ Use consistent criteria across candidates. Compare expected knowledge, support f
 
 Use `research/PROBLEM.md` when asked to save. Preserve previous decisions. Start new records as DRAFT. Only the researcher may select or archive a direction.
 
+When saving several questions in one file, use a separate section per question ID with its own status and history. Preserve earlier sections. A reformulation gets a new question ID linked to the original. Keep unselected candidates in their own sections when requested. Never infer selection or archival from silence.
+
+Question ID: use the existing ID or a fresh ID for a new record.
+
 Status: DRAFT / SELECTED / ARCHIVED
 
 1. Background and current understanding
 2. Research problem and affected context
 3. Knowledge gap, closest work, sources and coverage limits
-4. Primary research question
+4. Primary research question and any linked hypothesis IDs
 5. Expected contribution and who could use it
 6. Prospective novelty, precise difference and verification status
 7. Critical assumptions and consequences if they fail

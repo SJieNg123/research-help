@@ -29,7 +29,7 @@ Read relevant entries in `research/OUTLINE.md` and `research/SOURCES.md` when th
 
 If a result, claim, assumption, source version or locator changes, recheck only the affected entries and linked passages. Mark unresolved support **Needs recheck** in the response. Preserve earlier researcher decisions and flag any conflict for the researcher. Never infer approval from a draft.
 
-Create or update only the records explicitly requested. Reuse project IDs for questions (`Q1`), hypotheses (`H1`), claims (`C1`), evidence (`E1`) and publications (`S1`). Keep IDs for wording changes. Give a materially different item a fresh ID and link its predecessor. Never recycle retired IDs. For older records, use exact locations until a mapping is clear. No migration or file creation is required. Use the same IDs in the outline, manuscript notes and source record. Keep internal IDs outside the manuscript unless requested. Keep detailed source mappings in `SOURCES.md` when both files are requested. If only the outline is requested, include the relevant source rows and open requests with it. If neither file is requested, return the notes in the response only.
+Create or update only the records explicitly requested. IDs are unique across the project. Check existing and archived records before assigning an ID. Reuse the same ID for the same item across questions and files. Use IDs for questions (`Q1`), hypotheses (`H1`), claims (`C1`), evidence (`E1`) and publications (`S1`). Keep IDs for wording changes. Give a materially different item a fresh ID and link its predecessor. Never recycle retired IDs. For older records, use exact locations until a mapping is clear. No migration or file creation is required. Use the same IDs in the outline, manuscript notes and source record. Keep internal IDs outside the manuscript unless requested. Keep detailed source mappings in `SOURCES.md` when both files are requested. If only the outline is requested, include the relevant source rows and open requests with it. If neither file is requested, return the notes in the response only.
 
 Use these minimal layouts when useful. Omit empty items.
 
@@ -47,7 +47,7 @@ Use these minimal layouts when useful. Omit empty items.
 * Claim ID, manuscript location, source ID, exact passage or run, access level, support and qualifiers. Separate direct evidence, author interpretation and editorial judgment.
 * Open item, affected claim IDs, missing material, question, status and last check. Retain unresolved citations. Combine requests for the same document. Record what resolves each request.
 
-For example, an outline entry can read “C1. Results, paragraph 2. What is the inference latency? Use R4. The total service latency remains open.” Its hypothetical source entry can read “R4. Run 4, timing table, inference row, p99 column. Researcher supplied. Supports C1 for inference only.” The actual record must include the real file and version when available.
+For example, an outline entry can read “C1. Results, paragraph 2. What is the inference latency? Use E4. The total service latency remains open.” Its hypothetical source entry can read “E4. Run 4, timing table, inference row, p99 column. Researcher supplied. Supports C1 for inference only.” The actual record must include the real file and version when available.
 
 ## Source record for every operation
 

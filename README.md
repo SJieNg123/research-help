@@ -61,7 +61,7 @@ The Contribution Test asks what either outcome would teach us, who could use the
 
 The seven checks cover validity, existence, significance, existing alternatives, headroom, feasibility and contribution viability. Select those that apply to the question. Track when the criteria were set and whether the evidence is independent of the work that shaped the hypothesis.
 
-The four possible recommendations are `PROCEED`, `CONTINUE VALIDATION`, `REFORMULATE` and `CLOSE`. Only `validate-problem` assesses stage transitions. Approving a validation plan alone leaves the stage unchanged.
+The four possible recommendations are `PROCEED`, `CONTINUE VALIDATION`, `REFORMULATE` and `CLOSE`. Only `validate-problem` assesses stage transitions. Approving a validation plan alone leaves the stage unchanged. The approved plan governs exploratory criteria, budgets and stopping rules. In this stage, `check-scope complete` reports progress and `validate-problem review` assesses the evidence.
 
 ### `check-scope`
 
@@ -71,13 +71,13 @@ Compare cumulative changes with the original approved scope and remaining budget
 
 ### `write-paper`
 
-`write-paper` first examines how comparable papers present their findings. Every operation gives a separate source record with exact locations, identifies claims based only on abstracts and requests a PDF or excerpt when full text is needed.
+For outlines and major revisions, `write-paper` examines how comparable papers present their findings. Local drafting and polishing skip this survey. Manuscript review checks claims against the approved scope when available. Every operation gives a separate source record with exact locations, identifies claims based only on abstracts and requests a PDF or excerpt when full text is needed.
 
 During a review, `write-paper` checks whether results can be compared, whether sections agree and what the study adds to prior work. For example, it flags a claim about total service latency if the figure measures inference alone. During revision and polishing, it preserves scientific meaning and earlier corrections. It presents any proposed change in meaning for your approval.
 
 ### `make-fig`
 
-Plot data or equations with Matplotlib and SciencePlots. The defaults are IEEE style and vector PDF. You can choose the style and format independently. The agent checks the rendered figure and saves the Python script alongside it so you can reproduce the plot.
+Plot data or equations with Matplotlib and SciencePlots. The defaults are IEEE style and vector PDF. Choose style, format and column width independently. Raster output uses the style resolution unless specified. For repeated measurements, specify the statistic and any error bars or keep the individual observations. The agent checks the rendered figure and saves the Python script alongside it so you can reproduce the plot.
 
 ## Usage and examples
 
@@ -114,6 +114,8 @@ research-help/
 ## Research project files
 
 Ask the agent to save research records in your project when needed. You can specify plot names and paths.
+
+For multiple questions, use separate sections in the same problem and validation files. Reuse IDs for questions (`Q1`), hypotheses (`H1`), claims (`C1`), evidence (`E1`) and sources (`S1`). Older records without IDs still work. Closing a validation leaves the research direction open unless the researcher also archives it.
 
 For later sessions, ask the agent to save the argument and your decisions in `research/OUTLINE.md`, and the evidence for each claim and open requests in `research/SOURCES.md`. The agent checks existing notes against the current sources and only writes the files you request.
 
